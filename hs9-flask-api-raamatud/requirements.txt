@@ -1,0 +1,6 @@
+Flask
+requests
+azure-storage-blob
+flask-cors
+fpdf
+gunicorn

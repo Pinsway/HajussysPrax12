@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ee">
+<head>
+    <meta charset="UTF-8">
+    <title>Raamatute haldamise veebirakendus</title>
+
+<script type="text/javascript" src="apiparingud.js"></script>
+
+<script>
+	window.onload=function(){
+			const frontForm = document.getElementById("frontform");
+			frontForm.action = buildApiUrl(RAAMATUD_API_BASE_URL, "/raamatud/");
+			frontForm.addEventListener("submit", handleFormSubmit);
+
+			const otsingForm = document.getElementById("otsinguform");
+			otsingForm.action = buildApiUrl(OTSING_API_BASE_URL, "/raamatu_otsing/");
+			otsingForm.addEventListener("submit", handleFormSubmit);
+
+			listiraamatud();
+	}
+</script>
+</head>
+
+<body>
+
+Raamatu alla laadimine Gutenbergist:
+
+<form action="#" id="frontform">
+	<label for="raamatu_id">
+		<strong>Raamatu id:</strong>
+		<input type="text" name="raamatu_id" id="raamatu_id">
+	</label>
+	<input type="submit" value="Lae alla raamat">
+</form>
+<br />
+
+Raamatust sõne otsimine:
+<form action="#" id="otsinguform">
+	<label for="raamatu_id">
+		<strong>Sõne:</strong>
+		<input type="text" name="sone" id="sone">
+	</label>
+	<input type="submit" value="Otsi raamatust">
+</form>
+
+<br />
+<div id="tulemus"></div>
+<br />
+
+
+Raamatud:
+
+<div id="raamatud_result"></div>
+
+</body>
+</html>

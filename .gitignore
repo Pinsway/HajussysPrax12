@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE/editor files
+.idea/
+.vscode/
+
+# Azure CLI local deployment metadata
+.azure/
+
+# Azure Functions local/generated files
+local.settings.json
+extensions.csproj
+bin/
+obj/
+
+# Local sample/downloaded books are not required for Azure deployment
+raamatud/
+
+# Local environment and secrets
+.env
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
